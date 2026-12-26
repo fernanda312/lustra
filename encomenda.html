@@ -1,0 +1,34 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Encomenda — LUSTRA</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="page"><h1>A sua encomenda</h1><p class="sub">Confirme os produtos e os seus dados. O pagamento é feito por M-Pesa ou e-Mola, sem sair daqui.</p>
+<div id="area"></div></div>
+<script src="app.js"></script><script>
+chrome();
+let area=document.getElementById('area');
+function vista(){
+ let c=cart();
+ if(!logado()){area.innerHTML='<div class="box" style="text-align:center"><p style="line-height:1.8;color:var(--mut)">Entre ou crie a sua conta para confirmar a encomenda e acompanhar o pagamento.</p><a class="btn" href="conta.html?next=encomenda.html" style="margin-top:18px">Entrar / Criar conta</a></div>';return;}
+ if(!c.length){area.innerHTML='<div class="box" style="text-align:center"><p style="line-height:1.8;color:var(--mut)">Ainda não escolheu nenhum produto.</p><a class="btn" href="index.html#vernizes" style="margin-top:18px">Ver os vernizes</a></div>';return;}
+ let total=0;
+ let linhas=c.map((i,ix)=>{let p=PROD.find(x=>x.id===i.id);total+=p.preco*i.q;
+  return '<tr><td><img src="'+p.img+'" style="width:54px;height:63px;object-fit:cover"></td><td>'+p.nome+'<br><span style="color:var(--mut)">× '+i.q+'</span></td><td>'+fmt(p.preco*i.q)+'</td><td><button aria-label="Remover" data-rm="'+ix+'" style="border:none;background:none;font-size:18px;cursor:pointer">×</button></td></tr>';}).join('');
+ area.innerHTML='<div style="max-width:760px;margin:auto"><table>'+linhas+'<tr><td colspan="2"><b>Total</b></td><td colspan="2"><b>'+fmt(total)+'</b></td></tr></table>'+
+ '<form id="f" style="margin-top:30px"><div class="f"><label>Nome completo</label><input name="nome" required></div>'+
+ '<div class="f"><label>Telefone (M-Pesa / e-Mola)</label><input name="tel" required inputmode="tel" placeholder="84 / 85 / 86 / 87 …"></div>'+
+ '<div class="f"><label>E-mail</label><input name="email" type="email" value="'+(localStorage.lustra_email||'')+'" required></div>'+
+ '<div class="f"><label>Endereço de entrega</label><input name="end" required></div>'+
+ '<label>Pagamento</label><div class="sizes" id="pay"><button type="button" class="on" data-p="M-Pesa">M-Pesa</button><button type="button" data-p="e-Mola">e-Mola</button></div>'+
+ '<button class="btn" style="width:100%;padding:16px">Confirmar encomenda</button><p class="msg" id="m"></p></form></div>';
+ document.querySelectorAll('[data-rm]').forEach(b=>b.onclick=()=>{b.closest('tr').classList.add('rowout');setTimeout(()=>{let c=cart();c.splice(+b.dataset.rm,1);saveCart(c);vista();},260);});
+ let pay='M-Pesa';
+ document.querySelectorAll('#pay button').forEach(b=>{b.setAttribute('aria-pressed',b.classList.contains('on'));b.onclick=()=>{pay=b.dataset.p;document.querySelectorAll('#pay button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});};});
+ document.getElementById('f').onsubmit=async e=>{e.preventDefault();
+  if(!logado()){pedirLogin('encomenda.html');return;}
+  let fd=new FormData(e.target);let m=document.getElementById('m');m.textContent='A registar a encomenda…';let sb=e.target.querySelector('button.btn');sb.disabled=true;sb.textContent='A registar…';
+  let items=cart().map(i=>{let p=PROD.find(x=>x.id===i.id);return{nome:p.nome,qtd:i.q,preco:p.preco};});
+  try{let n=await saveOrder(items,fd.get('nome'),fd.get('tel'),fd.get('email'),total,pay,fd.get('end'));
+   saveCart([]);
+   area.innerHTML='<div class="box" style="text-align:center"><h2 style="font-family:Cormorant Garamond,serif;font-size:34px;font-weight:500">Obrigada.</h2><p style="line-height:1.9;color:var(--mut);margin-top:12px">Encomenda <b style="color:var(--ink)">'+n+'</b> registada.<br>Vai receber o pedido de confirmação de pagamento '+pay+' no seu telefone. Assim que confirmar, preparamos a sua encomenda.</p><a class="btn" href="chat.html" style="margin-top:20px">Falar connosco</a></div>';
+  }catch(err){m.textContent='Não foi possível registar: '+err.message;sb.disabled=false;sb.textContent='Confirmar encomenda';}};}
+vista();
+</script><script src="img-1.js"></script><script src="img-2.js"></script><script src="img-3.js"></script><script src="img-4.js"></script><script src="img-5.js"></script><script src="img-6.js"></script><script src="img-swap.js"></script></body></html>

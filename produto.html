@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Produto — LUSTRA</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="page"><div class="prod" id="prod"></div>
+<section style="padding:70px 0 0"><div class="sec-h"><p class="eyebrow">Continue a explorar</p><h2>Também vai gostar</h2></div><div class="grid" id="rel"></div></section></div>
+<script src="app.js"></script><script>
+chrome();
+let id=new URLSearchParams(location.search).get('id');
+let p=PROD.find(x=>x.id===id)||PROD[0];document.title=p.nome+' — LUSTRA';
+let q=1;
+document.getElementById('prod').innerHTML='<div class="ph reveal in" id="ph" title="Toque para ampliar"><img fetchpriority="high" decoding="async" src="'+p.img+'" alt="'+p.nome+'"></div><div>'+
+'<div class="eyebrow">'+p.cat+'</div>'+
+'<h1>'+p.nome+'</h1><div class="pr">'+fmt(p.preco)+(p.antes?'<s>'+fmt(p.antes)+'</s>':'')+'</div>'+
+'<p style="color:var(--mut);line-height:1.9;font-size:17px">'+p.desc+'</p>'+
+'<div class="qty"><button id="qm" aria-label="Menos">−</button><b id="qv">1</b><button id="qp" aria-label="Mais">+</button></div>'+
+'<button class="btn" id="add" style="width:100%;padding:17px">Adicionar à encomenda</button>'+
+'<a class="btn ghost" href="chat.html" style="width:100%;padding:17px;text-align:center;margin-top:10px">Perguntar no chat</a>'+
+'<div class="det"><b>Composição:</b> '+p.mat+'<br><b>Aplicação:</b> tampa exterior removível, pincel largo para uma camada precisa e sem riscos<br><b>Entrega:</b> 2–5 dias úteis; oferecida a partir de 2.500 MT<br><b>Pagamento:</b> M-Pesa ou e-Mola, confirmado na encomenda<br><b>Devoluções:</b> por higiene, sem devolução; produto com defeito é substituído ou creditado</div></div>';
+const popQ=()=>{let v=document.getElementById('qv');v.textContent=q;v.classList.remove('pop');void v.offsetWidth;v.classList.add('pop');};
+document.getElementById('ph').onclick=e=>e.currentTarget.classList.toggle('zoom');
+document.getElementById('qm').onclick=()=>{q=Math.max(1,q-1);popQ();};
+document.getElementById('qp').onclick=()=>{q=Math.min(9,q+1);popQ();};
+document.getElementById('add').onclick=e=>{addCart(p.id,q);let b=e.currentTarget,t=b.textContent;b.textContent='Adicionado à encomenda';b.disabled=true;setTimeout(()=>{b.textContent=t;b.disabled=false;},1600);};
+document.getElementById('rel').innerHTML=PROD.filter(x=>x.cat===p.cat&&x.id!==p.id).concat(PROD.filter(x=>x.cat!==p.cat)).slice(0,4).map(card).join('');
+document.querySelectorAll('#rel .reveal').forEach(e=>e.classList.add('in'));
+</script><script src="img-1.js"></script><script src="img-2.js"></script><script src="img-3.js"></script><script src="img-4.js"></script><script src="img-5.js"></script><script src="img-6.js"></script><script src="img-swap.js"></script></body></html>

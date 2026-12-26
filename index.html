@@ -1,0 +1,92 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LUSTRA — Vernizes e cuidado das unhas</title>
+<meta name="description" content="Verniz de longa duração sem químicos agressivos, trios de cores, óleo de cutículas premiado e spa de mãos e pés.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="hero"><div class="ph"><img fetchpriority="high" decoding="async" src="img/hero.webp" alt="Três vernizes LUSTRA derramados com uma cereja sobre fundo verde-escuro"></div></div>
+<div class="hero-copy reveal">
+<p class="eyebrow">Os Ícones</p>
+<h1>Theda. Rita. Uma.</h1>
+<p>100 anos de vamp. Um século de mulheres icónicas, em três vermelhos profundos que voltaram para ficar.</p>
+<a class="btn" href="#vernizes">Ver os vernizes</a>
+</div>
+
+<div class="banner">
+<div class="parallax"><img loading="lazy" decoding="async" src="img/trio-inverno.webp" alt="Mão de mulher negra com unhas pintadas em tons de inverno junto a três vernizes LUSTRA"></div>
+<div class="copy reveal">
+<p class="eyebrow">Os tons perfeitos de inverno</p>
+<h2>Três tons intemporais. Possibilidades infinitas.</h2>
+<p>Trios pensados ao detalhe, em tons ricos inspirados na estação fria — perfeitos para cada momento e cada pele.</p>
+<a class="btn" href="#trios">Descobrir os trios</a>
+</div></div>
+
+<div class="banner alt">
+<div class="copy reveal">
+<p class="eyebrow">O mais vendido, premiado</p>
+<h2>Óleo de Cutículas Prímula + Madressilva</h2>
+<p>Óleo de grau facial com 20 botânicos ricos em nutrientes, para restaurar unhas secas e quebradiças.</p>
+<a class="btn" href="produto.html?id=oleo-cuticulas">Comprar o óleo</a>
+</div>
+<div class="parallax"><img loading="lazy" decoding="async" src="img/oleo-lustra.webp" alt="Mãos de mulher negra a aplicar óleo de cutículas com conta-gotas sobre fundo azul"></div>
+</div>
+
+<div class="banner spa" id="spa">
+<div class="parallax"><img loading="lazy" decoding="async" src="img/spa.webp" alt="Interior sereno do spa, com madeira ondulada e mesa longa branca"></div>
+<div class="copy reveal">
+<p class="eyebrow">Viva a experiência LUSTRA</p>
+<h2>Reserve o seu momento de spa</h2>
+<p>Manicure e pedicure de assinatura, num espaço sereno feito para respirar. Escreva-nos e tratamos da sua reserva.</p>
+<a class="btn" href="chat.html">Reservar pelo chat</a>
+</div></div>
+
+<section id="essenciais">
+<div class="sec-h reveal"><p class="eyebrow">Coleção</p><h2>Essenciais da passarela</h2>
+<p>Os tons e cuidados que as profissionais escolhem, estação após estação.</p></div>
+<div class="grid" id="grid-essenciais"></div>
+</section>
+
+<section id="vernizes">
+<div class="sec-h reveal"><p class="eyebrow">Todas as cores</p><h2>Vernizes</h2>
+<p>Fórmula 21-free, sem formaldeído, tolueno nem cânfora. Tampa exterior removível e pincel de precisão.</p></div>
+<div class="grid" id="grid-vernizes"></div>
+</section>
+
+<section id="trios">
+<div class="sec-h reveal"><p class="eyebrow">Histórias de cor</p><h2>Trios</h2>
+<p>Três vernizes que conversam entre si, em caixa de oferta.</p></div>
+<div class="grid" id="grid-trios"></div>
+</section>
+
+<section id="cuidado">
+<div class="sec-h reveal"><p class="eyebrow">Cuidado</p><h2>Tratamento e decoração</h2>
+<p>Da cutícula à ponta da unha, o ritual completo.</p></div>
+<div class="grid" id="grid-cuidado"></div>
+<div class="features" style="margin-top:70px">
+<div class="feature reveal"><p class="eyebrow">Cuidado intensivo</p><h3>Empurrador + Redutor de Cutículas</h3>
+<p>Ergonómico, com partículas finas de diamante em aço inoxidável em dois ângulos. Reduz e esfolia o excesso de cutícula e suaviza as irregularidades.</p>
+<a class="btn ghost" href="chat.html">Perguntar no chat</a></div>
+<div class="feature reveal"><p class="eyebrow">Premiado</p><h3>Óleo de Cutículas Curativo</h3>
+<p>20 ingredientes de origem natural. A prímula e a madressilva penetram depressa e nutrem as cutículas muito depois da aplicação.</p>
+<a class="btn ghost" href="produto.html?id=oleo-cuticulas">Ver o óleo</a></div>
+<div class="feature reveal"><p class="eyebrow">Premiado</p><h3>Creme de Mãos Argan + Rosa</h3>
+<p>Argan biológico, aloé vera, karité e cacau, numa fórmula amanteigada de absorção rápida com um toque de rosa.</p>
+<a class="btn ghost" href="produto.html?id=creme-maos">Ver o creme</a></div>
+</div>
+</section>
+
+<div class="press">
+<p class="eyebrow">Na imprensa</p>
+<div class="track" id="press-track"></div>
+</div>
+
+<script src="app.js"></script><script>
+chrome();
+let essenciais=['ardor','audacia','barroco','abismo','oleo-cuticulas','creme-maos','aura','bijou'];
+document.getElementById('grid-essenciais').innerHTML=essenciais.map((id,i)=>card(PROD.find(p=>p.id===id),i)).join('');
+document.getElementById('grid-vernizes').innerHTML=PROD.filter(p=>p.cat==='Verniz').map(card).join('');
+document.getElementById('grid-trios').innerHTML=PROD.filter(p=>p.cat==='Trios').map(card).join('');
+document.getElementById('grid-cuidado').innerHTML=PROD.filter(p=>p.cat!=='Verniz'&&p.cat!=='Trios').map(card).join('');
+let press='<span>VOGUE</span><span class="sans">Allure</span><span>Cosmopolitan</span><span class="sans">Byrdie</span><span>InStyle</span><span>ELLE</span><span class="sans">Forbes</span>';
+document.getElementById('press-track').innerHTML=press+press;
+let io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.05,rootMargin:'90px'});
+document.querySelectorAll('.reveal:not(.in)').forEach(e=>io.observe(e));
+</script><script src="img-1.js"></script><script src="img-2.js"></script><script src="img-3.js"></script><script src="img-4.js"></script><script src="img-5.js"></script><script src="img-6.js"></script><script src="img-swap.js"></script></body></html>

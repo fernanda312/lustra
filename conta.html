@@ -1,0 +1,36 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A minha conta — LUSTRA</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="page"><h1>A minha conta</h1><p class="sub">Entre ou crie a sua conta para encomendar, falar connosco e acompanhar as suas encomendas.</p>
+<div id="area"></div></div>
+<script src="app.js"></script><script>
+chrome();
+let next=new URLSearchParams(location.search).get('next')||'index.html';
+let area=document.getElementById('area');
+async function historico(){
+ let el=document.getElementById('hist');if(!el)return;
+ try{let rows=await api('/rest/v1/site_orders?site=eq.lustra&email=eq.'+encodeURIComponent(localStorage.lustra_email||'')+'&select=order_number,total,status,created_at&order=created_at.desc','GET',null,localStorage.lustra_token);
+ el.innerHTML=rows&&rows.length?'<table><tr><th>Encomenda</th><th>Total</th><th>Estado</th></tr>'+rows.map(r=>'<tr><td>'+r.order_number+'</td><td>'+fmt(r.total)+'</td><td>'+r.status+'</td></tr>').join('')+'</table>':'<p style="color:var(--mut)">Ainda não tem encomendas.</p>';
+ }catch(e){el.innerHTML='<p style="color:var(--mut)">Histórico indisponível neste momento.</p>';}}
+function vista(){
+ if(logado()){area.innerHTML='<div class="box"><p style="text-align:center;line-height:1.8">Olá,<br><b>'+(localStorage.lustra_email||'')+'</b></p>'+
+ '<a class="btn" href="encomenda.html" style="display:block;text-align:center;margin-top:20px">A minha encomenda</a>'+
+ '<a class="btn ghost" href="chat.html" style="display:block;text-align:center;margin-top:10px">Falar connosco</a>'+
+ '<h3 style="font-family:Cormorant Garamond,serif;font-size:24px;margin:28px 0 8px">Histórico</h3><div id="hist">A carregar…</div>'+
+ '<button class="btn ghost" id="sair" style="width:100%;margin-top:24px">Sair</button></div>';
+ document.getElementById('sair').onclick=()=>{delete localStorage.lustra_token;delete localStorage.lustra_email;location.reload();};
+ historico();return;}
+ area.innerHTML='<div class="box"><form id="f"><div class="f"><label>E-mail</label><input type="email" name="email" required></div>'+
+ '<div class="f"><label>Palavra-passe</label><input type="password" name="pass" required minlength="6"></div>'+
+ '<button class="btn" style="width:100%;padding:15px" name="modo" value="entrar">Entrar</button>'+
+ '<button class="btn ghost" style="width:100%;padding:15px;margin-top:10px" name="modo" value="criar">Criar conta</button>'+
+ '<p class="msg" id="m"></p></form></div>';
+ document.getElementById('f').onsubmit=async e=>{e.preventDefault();let fd=new FormData(e.target);let modo=(e.submitter&&e.submitter.value)||'entrar';let m=document.getElementById('m');m.textContent='Um momento…';let bs=e.target.querySelectorAll('button');bs.forEach(b=>b.disabled=true);
+  try{
+   if(modo==='criar'){let r=await api('/auth/v1/signup','POST',{email:fd.get('email'),password:fd.get('pass')});
+     if(!r.access_token){m.textContent='Conta criada. Confirme o e-mail que lhe enviámos e depois entre.';bs.forEach(b=>b.disabled=false);return;}
+     localStorage.lustra_token=r.access_token;}
+   else{let r=await api('/auth/v1/token?grant_type=password','POST',{email:fd.get('email'),password:fd.get('pass')});localStorage.lustra_token=r.access_token;}
+   localStorage.lustra_email=fd.get('email');location.href=next;
+  }catch(err){m.textContent='Não foi possível: '+err.message;bs.forEach(b=>b.disabled=false);}};}
+vista();
+</script><script src="img-1.js"></script><script src="img-2.js"></script><script src="img-3.js"></script><script src="img-4.js"></script><script src="img-5.js"></script><script src="img-6.js"></script><script src="img-swap.js"></script></body></html>

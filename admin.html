@@ -1,0 +1,22 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Administração — LUSTRA</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="page"><h1>Administração</h1><p class="sub">Área reservada à gestão da loja.</p><div id="area"></div></div>
+<script src="app.js"></script><script>
+chrome();
+const ADMIN='rafaelcosta.884@outlook.com';
+let area=document.getElementById('area');
+async function painel(){
+ area.innerHTML='<p style="text-align:center;color:var(--mut)">A carregar…</p>';
+ try{
+  let ord=await api('/rest/v1/site_orders?site=eq.lustra&select=*&order=created_at.desc&limit=50','GET',null,localStorage.lustra_token);
+  let chat=await api('/rest/v1/site_chat_messages?site=eq.lustra&select=*&order=created_at.desc&limit=50','GET',null,localStorage.lustra_token);
+  area.innerHTML='<h2 style="font-family:Cormorant Garamond,serif;font-size:30px;margin-bottom:12px">Encomendas</h2>'+
+  (ord.length?'<table><tr><th>Número</th><th>Cliente</th><th>Telefone</th><th>Total</th><th>Pagamento</th><th>Estado</th></tr>'+ord.map(o=>'<tr><td>'+o.order_number+'</td><td>'+(o.customer_name||'')+'</td><td>'+(o.phone||'')+'</td><td>'+fmt(o.total||0)+'</td><td>'+(o.payment_method||'')+'</td><td>'+o.status+'</td></tr>').join('')+'</table>':'<p style="color:var(--mut)">Sem encomendas.</p>')+
+  '<h2 style="font-family:Cormorant Garamond,serif;font-size:30px;margin:36px 0 12px">Mensagens</h2>'+
+  (chat.length?chat.map(c=>'<div class="bub" style="margin-bottom:8px">'+String(c.message).replace(/</g,'&lt;')+'</div>').join(''):'<p style="color:var(--mut)">Sem mensagens.</p>');
+ }catch(e){area.innerHTML='<p class="msg">Não foi possível carregar: '+e.message+'</p>';}}
+if(logado()&&localStorage.lustra_email===ADMIN)painel();
+else if(logado())area.innerHTML='<div class="box" style="text-align:center"><p style="line-height:1.8">Esta conta não tem acesso à administração.</p></div>';
+else{area.innerHTML='<div class="box"><form id="f"><div class="f"><label>E-mail</label><input type="email" name="email" required></div><div class="f"><label>Palavra-passe</label><input type="password" name="pass" required></div><button class="btn" style="width:100%;padding:15px">Entrar</button><p class="msg" id="m"></p></form></div>';
+document.getElementById('f').onsubmit=async e=>{e.preventDefault();let fd=new FormData(e.target);let sb=e.target.querySelector('button.btn');sb.disabled=true;sb.textContent='A entrar…';try{let r=await api('/auth/v1/token?grant_type=password','POST',{email:fd.get('email'),password:fd.get('pass')});localStorage.lustra_token=r.access_token;localStorage.lustra_email=fd.get('email');location.reload();}catch(err){document.getElementById('m').textContent='Não foi possível: '+err.message;sb.disabled=false;sb.textContent='Entrar';}};}
+</script><script src="img-1.js"></script><script src="img-2.js"></script><script src="img-3.js"></script><script src="img-4.js"></script><script src="img-5.js"></script><script src="img-6.js"></script><script src="img-swap.js"></script></body></html>

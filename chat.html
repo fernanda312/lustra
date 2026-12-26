@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Falar connosco — LUSTRA</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="page"><h1>Falar connosco</h1><p class="sub">Cores, reservas de spa, entregas — escreva-nos. Respondemos no horário da loja.</p>
+<div style="max-width:640px;margin:auto"><div class="chatlog" id="log"></div>
+<form id="f"><div class="f"><textarea name="texto" rows="3" required placeholder="A sua mensagem…"></textarea></div>
+<button class="btn" style="width:100%;padding:15px">Enviar mensagem</button><p class="msg" id="m"></p></form></div></div>
+<script src="app.js"></script><script>
+chrome();
+if(!/^[0-9a-f-]{36}$/.test(localStorage.lustra_conv||''))localStorage.lustra_conv=crypto.randomUUID();
+async function load(){try{let rows=await api('/rest/v1/rpc/get_site_chat_messages','POST',{p_site:SITE,p_conversation_id:localStorage.lustra_conv});
+ let log=document.getElementById('log');log.innerHTML=(rows||[]).map(r=>'<div class="bub '+(r.sender==='cliente'?'me':'')+'">'+String(r.message).replace(/</g,'&lt;')+'</div>').join('')||'<p style="color:var(--mut);text-align:center">Ainda sem mensagens.</p>';log.scrollTop=log.scrollHeight;}catch(e){}}
+if(logado())load();else document.getElementById('log').innerHTML='<p style="color:var(--mut);text-align:center">Entre na sua conta para falar connosco.</p>';
+document.getElementById('f').onsubmit=async e=>{e.preventDefault();
+ if(!logado()){pedirLogin('chat.html');return;}
+ let fd=new FormData(e.target);let m=document.getElementById('m');let sb=e.target.querySelector('button.btn');sb.disabled=true;sb.textContent='A enviar…';
+ try{await api('/rest/v1/site_chat_messages','POST',{site:SITE,conversation_id:localStorage.lustra_conv,sender:'cliente',message:(localStorage.lustra_email||'Cliente')+': '+fd.get('texto')});
+ e.target.reset();m.textContent='Mensagem enviada. Obrigada.';sb.disabled=false;sb.textContent='Enviar mensagem';load();
+ }catch(err){m.textContent='Não foi possível enviar: '+err.message;sb.disabled=false;sb.textContent='Enviar mensagem';}};
+</script><script src="img-1.js"></script><script src="img-2.js"></script><script src="img-3.js"></script><script src="img-4.js"></script><script src="img-5.js"></script><script src="img-6.js"></script><script src="img-swap.js"></script></body></html>
